@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#100d35" />
+    <title>Neon Sunset — Synthwave Console</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/tone@15.1.22/build/Tone.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main class="scene" aria-label="Neon Sunset synthwave synthesizer">
+      <img class="foliage foliage--left-top" src="leaves_left_top.png" alt="" draggable="false" />
+      <img class="foliage foliage--right-top" src="leaves_right_top.png" alt="" draggable="false" />
+      <img class="foliage foliage--left-bottom" src="leaves_left_down.png" alt="" draggable="false" />
+      <img class="foliage foliage--right-bottom" src="leaves_right_down.png" alt="" draggable="false" />
+
+      <div class="design-stage">
+      <section class="console" aria-label="Synthwave control panel">
+        <img class="console-art" src="synth_background.png" alt="" draggable="false" />
+
+        <div class="vu-meter" role="img" aria-label="Master output level meter">
+          <div class="vu-bars" id="vuBars"></div>
+        </div>
+
+        <button class="knob knob--one" id="melodyOneVolume" type="button" role="slider" aria-label="Melody 1 volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Drag horizontally to set Melody 1 volume">
+          <img src="left_circle.png" alt="" draggable="false" />
+        </button>
+        <button class="knob knob--two" id="melodyTwoVolume" type="button" role="slider" aria-label="Melody 2 volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Drag horizontally to set Melody 2 volume">
+          <img src="right_circle.png" alt="" draggable="false" />
+        </button>
+
+        <button class="hotspot effect-toggle effect-toggle--vibrato" id="vibratoToggle" type="button" aria-label="Toggle Melody 1 vibrato" aria-pressed="true">
+          <span class="sr-only">Vibrato</span>
+        </button>
+        <button class="hotspot melody-toggle melody-toggle--one" id="melodyOneToggle" type="button" aria-label="Toggle Melody 1" aria-pressed="false">
+          <span class="sr-only">M1</span>
+        </button>
+        <button class="hotspot start-button" id="startButton" type="button" aria-label="Start audio and begin the transport" aria-busy="false">
+          <span class="sr-only">Start</span>
+        </button>
+        <button class="hotspot effect-toggle effect-toggle--chorus" id="chorusToggle" type="button" aria-label="Toggle Melody 2 chorus" aria-pressed="true">
+          <span class="sr-only">Chorus</span>
+        </button>
+        <button class="hotspot melody-toggle melody-toggle--two" id="melodyTwoToggle" type="button" aria-label="Toggle Melody 2" aria-pressed="false">
+          <span class="sr-only">M2</span>
+        </button>
+
+        <button class="hotspot track-toggle track-toggle--bass" id="bassToggle" type="button" aria-label="Toggle bass loop" aria-pressed="false">
+          <span class="sr-only">Bass</span>
+        </button>
+        <label class="sr-only" for="bassSlider">Bass volume</label>
+        <input class="level-slider level-slider--bass" id="bassSlider" type="range" min="0" max="1" step="0.01" value="0" disabled />
+
+        <button class="hotspot track-toggle track-toggle--snare" id="snareToggle" type="button" aria-label="Toggle snare loop" aria-pressed="false">
+          <span class="sr-only">Snare</span>
+        </button>
+        <label class="sr-only" for="snareSlider">Snare volume</label>
+        <input class="level-slider level-slider--snare" id="snareSlider" type="range" min="0" max="1" step="0.01" value="0" disabled />
+
+        <button class="hotspot track-toggle track-toggle--kick" id="kickToggle" type="button" aria-label="Toggle kick loop" aria-pressed="false">
+          <span class="sr-only">Kick</span>
+        </button>
+        <label class="sr-only" for="kickSlider">Kick volume</label>
+        <input class="level-slider level-slider--kick" id="kickSlider" type="range" min="0" max="1" step="0.01" value="0" disabled />
+
+        <button class="hotspot track-toggle track-toggle--hatc" id="hatcToggle" type="button" aria-label="Toggle closed hi-hat loop" aria-pressed="false">
+          <span class="sr-only">Hat closed</span>
+        </button>
+        <label class="sr-only" for="hatcSlider">Closed hi-hat volume</label>
+        <input class="level-slider level-slider--hatc" id="hatcSlider" type="range" min="0" max="1" step="0.01" value="0" disabled />
+
+        <button class="hotspot track-toggle track-toggle--hato" id="hatoToggle" type="button" aria-label="Toggle open hi-hat loop" aria-pressed="false">
+          <span class="sr-only">Hat open</span>
+        </button>
+        <label class="sr-only" for="hatoSlider">Open hi-hat volume</label>
+        <input class="level-slider level-slider--hato" id="hatoSlider" type="range" min="0" max="1" step="0.01" value="0" disabled />
+
+        <div class="effect-pad" aria-label="One-shot sound effects">
+          <img src="three_buttons.png" alt="" draggable="false" />
+          <button class="hotspot pad-button pad-button--one" type="button" data-effect="laser" aria-label="Play laser zap sound effect"><span class="sr-only">Laser zap</span></button>
+          <button class="hotspot pad-button pad-button--two" type="button" data-effect="sweep" aria-label="Play noise riser sound effect"><span class="sr-only">Noise riser</span></button>
+          <button class="hotspot pad-button pad-button--three" type="button" data-effect="scratch" aria-label="Play loud vinyl scratch and digital glitch sound effect"><span class="sr-only">Vinyl scratch glitch</span></button>
+        </div>
+
+        <p class="sr-only" id="audioStatus" aria-live="polite">Audio is off. Press Start to enable the synthesizer.</p>
+      </section>
+      </div>
+    </main>
+  </body>
+</html>
