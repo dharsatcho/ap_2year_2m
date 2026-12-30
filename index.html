@@ -1,92 +1,183 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#100d35" />
-    <title>Neon Sunset — Synthwave Console</title>
+    <meta name="theme-color" content="#17002e" />
+    <title>Неоновая трасса — Synthwave drive</title>
     <link rel="stylesheet" href="styles.css" />
     <script defer src="https://cdn.jsdelivr.net/npm/tone@15.1.22/build/Tone.js"></script>
     <script defer src="app.js"></script>
   </head>
   <body>
-    <main class="scene" aria-label="Neon Sunset synthwave synthesizer">
-      <img class="foliage foliage--left-top" src="leaves_left_top.png" alt="" draggable="false" />
-      <img class="foliage foliage--right-top" src="leaves_right_top.png" alt="" draggable="false" />
-      <img class="foliage foliage--left-bottom" src="leaves_left_down.png" alt="" draggable="false" />
-      <img class="foliage foliage--right-bottom" src="leaves_right_down.png" alt="" draggable="false" />
-
-      <div class="design-stage">
-      <section class="console" aria-label="Synthwave control panel">
-        <img class="console-art" src="synth_background.png" alt="" draggable="false" />
-
-        <div class="vu-meter" role="img" aria-label="Master output level meter">
-          <div class="vu-bars" id="vuBars"></div>
+    <main class="drive" id="drive">
+      <section class="drive-scene" aria-label="Дорога через лобовое стекло">
+        <div class="windshield-view" id="windshieldView" aria-hidden="true">
+          <div class="sky">
+            <div class="sun"></div>
+            <svg class="mountains" viewBox="-240 0 1680 100" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#292356"/><stop offset="1" stop-color="#080f3c"/></linearGradient>
+              </defs>
+              <path fill="url(#ridge)" d="M-240 74-205 61-179 65-147 47-111 54-91 45-60 65-36 61 0 73l45-9 31-20 27 3 19-16 29-8 32-19 38 22 21 3 18 12 27-9 23 14 29-13 25 4 25-18 17 2 22-18 28 31 16 1 43 23 17 3 47 28 19 6h24l21-10 29-19 11 2 24-19 12 2 30-28 25 19 13 3 25 13 29-23 23 7 11 9 28-4 23 10 41-9 26-11 20 6 29-18 31 21 25-5 25 13L1176 66 1214 46 1243 55 1267 41 1305 57 1330 51 1360 64 1395 55 1440 67V100H-240Z"/>
+              <path fill="#101a52" d="M-240 86-214 79-175 83-134 69-93 76-68 69-28 79 0 81l53-11 31 4 46-22 52-6 10-14 40 24 31 5 35 13 55 1 39-19 17 6 20-16 31 17 47 14 56 19 32 4h26l24-7 28-14 19 3 33-15 35-5 16-14 46 28 30-9 27-1 35 6 45-19 23 10 36 4 35-16 48 10 46-6L1216 79 1245 69 1278 73 1318 64 1351 74 1384 68 1410 79 1440 75V100H-240Z"/>
+              <path fill="#62436f" opacity=".6" d="m183 4 38 22 21 3 18 12-36-9-24-11 8 15-24-13-19 5Zm245 0 28 31 16 1 43 23-58-15-16-12 11 11-27-15-31 13Zm348 20 25 19 13 3 25 13-38-9-25-16-20 15-17 4Zm344 8 31 21 25-5 24 12-28-7-25 5-30-13-23 6Z"/>
+            </svg>
+          </div>
+          <div class="road">
+            <svg class="road-grid" viewBox="0 0 1000 500" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="tarmac" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="500">
+                  <stop stop-color="#8f416e"/><stop offset=".2" stop-color="#211637"/><stop offset="1" stop-color="#080f24"/>
+                </linearGradient>
+                <linearGradient id="gridInk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="500">
+                  <stop stop-color="#a140eb" stop-opacity=".16"/><stop offset=".18" stop-color="#7e57ed" stop-opacity=".75"/><stop offset="1" stop-color="#5a67dd"/>
+                </linearGradient>
+              </defs>
+              <path class="road-surface" id="roadSurface"/>
+              <path class="grid-rays" id="gridRays"/>
+              <path class="grid-horizontal" id="gridCrossbars"/>
+              <path class="road-glow" id="roadEdgeGlow"/>
+              <path class="road-edges" id="roadEdges"/>
+              <path class="road-markings" id="roadMarkings"/>
+            </svg>
+          </div>
+          <div class="palms">
+            <svg class="palm-definitions" width="0" height="0"><defs>
+              <linearGradient id="palm-trunk" x1="0" x2="1">
+                <stop stop-color="#030715"/><stop offset=".72" stop-color="#10102b"/><stop offset="1" stop-color="#ac4b86"/>
+              </linearGradient>
+              <linearGradient id="palm-leaves" x2=".1" y2="1">
+                <stop stop-color="#a44c86"/><stop offset=".35" stop-color="#201435"/><stop offset=".7" stop-color="#070d24"/><stop offset="1" stop-color="#030719"/>
+              </linearGradient>
+              <symbol id="roadside-palm" viewBox="0 0 260 290">
+                <path d="M75 290C87 229 99 155 139 77L146 78C114 160 108 231 97 290Z" fill="url(#palm-trunk)"/>
+                <path d="M78 274q10 6 21 3m-17-25q9 5 21 2m-17-23q10 5 20 2m-16-22q10 5 19 2m-14-19q9 4 18 1m-13-18q8 4 16 2m-11-18q8 4 15 1m-9-16q7 3 12 0m-7-14q6 2 12 0m-7-12q5 3 10 1m-5-13q5 3 10 1" fill="none" stroke="#ad6796" stroke-opacity=".42" stroke-width="1.5"/>
+                <g id="palmCanopy" fill="url(#palm-leaves)"></g>
+              </symbol>
+            </defs></svg>
+            <div class="passing-palm"><svg viewBox="0 0 260 290"><use href="#roadside-palm"/></svg></div>
+            <div class="passing-palm"><svg viewBox="0 0 260 290"><use href="#roadside-palm"/></svg></div>
+            <div class="passing-palm"><svg viewBox="0 0 260 290"><use href="#roadside-palm"/></svg></div>
+            <div class="passing-palm"><svg viewBox="0 0 260 290"><use href="#roadside-palm"/></svg></div>
+            <div class="passing-palm"><svg viewBox="0 0 260 290"><use href="#roadside-palm"/></svg></div>
+            <div class="passing-palm"><svg viewBox="0 0 260 290"><use href="#roadside-palm"/></svg></div>
+            <div class="passing-palm"><svg viewBox="0 0 260 290"><use href="#roadside-palm"/></svg></div>
+            <div class="passing-palm"><svg viewBox="0 0 260 290"><use href="#roadside-palm"/></svg></div>
+            <div class="passing-palm"><svg viewBox="0 0 260 290"><use href="#roadside-palm"/></svg></div>
+            <div class="passing-palm"><svg viewBox="0 0 260 290"><use href="#roadside-palm"/></svg></div>
+            <div class="passing-palm"><svg viewBox="0 0 260 290"><use href="#roadside-palm"/></svg></div>
+            <div class="passing-palm"><svg viewBox="0 0 260 290"><use href="#roadside-palm"/></svg></div>
+            <div class="passing-palm"><svg viewBox="0 0 260 290"><use href="#roadside-palm"/></svg></div>
+            <div class="passing-palm"><svg viewBox="0 0 260 290"><use href="#roadside-palm"/></svg></div>
+          </div>
         </div>
-
-        <button class="knob knob--one" id="melodyOneVolume" type="button" role="slider" aria-label="Melody 1 volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Drag horizontally to set Melody 1 volume">
-          <img src="left_circle.png" alt="" draggable="false" />
-        </button>
-        <button class="knob knob--two" id="melodyTwoVolume" type="button" role="slider" aria-label="Melody 2 volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Drag horizontally to set Melody 2 volume">
-          <img src="right_circle.png" alt="" draggable="false" />
-        </button>
-
-        <button class="hotspot effect-toggle effect-toggle--vibrato" id="vibratoToggle" type="button" aria-label="Toggle Melody 1 vibrato" aria-pressed="true">
-          <span class="sr-only">Vibrato</span>
-        </button>
-        <button class="hotspot melody-toggle melody-toggle--one" id="melodyOneToggle" type="button" aria-label="Toggle Melody 1" aria-pressed="false">
-          <span class="sr-only">M1</span>
-        </button>
-        <button class="hotspot start-button" id="startButton" type="button" aria-label="Start audio and begin the transport" aria-busy="false">
-          <span class="sr-only">Start</span>
-        </button>
-        <button class="hotspot effect-toggle effect-toggle--chorus" id="chorusToggle" type="button" aria-label="Toggle Melody 2 chorus" aria-pressed="true">
-          <span class="sr-only">Chorus</span>
-        </button>
-        <button class="hotspot melody-toggle melody-toggle--two" id="melodyTwoToggle" type="button" aria-label="Toggle Melody 2" aria-pressed="false">
-          <span class="sr-only">M2</span>
-        </button>
-
-        <button class="hotspot track-toggle track-toggle--bass" id="bassToggle" type="button" aria-label="Toggle bass loop" aria-pressed="false">
-          <span class="sr-only">Bass</span>
-        </button>
-        <label class="sr-only" for="bassSlider">Bass volume</label>
-        <input class="level-slider level-slider--bass" id="bassSlider" type="range" min="0" max="1" step="0.01" value="0" disabled />
-
-        <button class="hotspot track-toggle track-toggle--snare" id="snareToggle" type="button" aria-label="Toggle snare loop" aria-pressed="false">
-          <span class="sr-only">Snare</span>
-        </button>
-        <label class="sr-only" for="snareSlider">Snare volume</label>
-        <input class="level-slider level-slider--snare" id="snareSlider" type="range" min="0" max="1" step="0.01" value="0" disabled />
-
-        <button class="hotspot track-toggle track-toggle--kick" id="kickToggle" type="button" aria-label="Toggle kick loop" aria-pressed="false">
-          <span class="sr-only">Kick</span>
-        </button>
-        <label class="sr-only" for="kickSlider">Kick volume</label>
-        <input class="level-slider level-slider--kick" id="kickSlider" type="range" min="0" max="1" step="0.01" value="0" disabled />
-
-        <button class="hotspot track-toggle track-toggle--hatc" id="hatcToggle" type="button" aria-label="Toggle closed hi-hat loop" aria-pressed="false">
-          <span class="sr-only">Hat closed</span>
-        </button>
-        <label class="sr-only" for="hatcSlider">Closed hi-hat volume</label>
-        <input class="level-slider level-slider--hatc" id="hatcSlider" type="range" min="0" max="1" step="0.01" value="0" disabled />
-
-        <button class="hotspot track-toggle track-toggle--hato" id="hatoToggle" type="button" aria-label="Toggle open hi-hat loop" aria-pressed="false">
-          <span class="sr-only">Hat open</span>
-        </button>
-        <label class="sr-only" for="hatoSlider">Open hi-hat volume</label>
-        <input class="level-slider level-slider--hato" id="hatoSlider" type="range" min="0" max="1" step="0.01" value="0" disabled />
-
-        <div class="effect-pad" aria-label="One-shot sound effects">
-          <img src="three_buttons.png" alt="" draggable="false" />
-          <button class="hotspot pad-button pad-button--one" type="button" data-effect="laser" aria-label="Play laser zap sound effect"><span class="sr-only">Laser zap</span></button>
-          <button class="hotspot pad-button pad-button--two" type="button" data-effect="sweep" aria-label="Play noise riser sound effect"><span class="sr-only">Noise riser</span></button>
-          <button class="hotspot pad-button pad-button--three" type="button" data-effect="scratch" aria-label="Play loud vinyl scratch and digital glitch sound effect"><span class="sr-only">Vinyl scratch glitch</span></button>
-        </div>
-
-        <p class="sr-only" id="audioStatus" aria-live="polite">Audio is off. Press Start to enable the synthesizer.</p>
+        <svg class="windshield-weather" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+          <defs><g id="wiperShape">
+            <path d="M0 0 137-24 247-29" class="wiper-arm"/>
+            <path d="M127-24 261-31" class="wiper-blade"/>
+            <path d="M129-26 258-32" class="wiper-highlight"/>
+          </g></defs>
+          <g transform="translate(312 415)"><use href="#wiperShape" id="wiperLeft"/></g>
+          <g transform="translate(635 415)"><use href="#wiperShape" id="wiperRight"/></g>
+        </svg>
       </section>
+      <div class="cockpit-layer">
+        <img class="cockpit-plate" src="background.png" alt="" draggable="false">
+        <img class="rearview" src="front-facing_mirror.png" alt="" draggable="false">
+        <button class="air-freshener" id="scentTree" type="button" aria-label="Потянуть за ёлочку. Аромат: Кедр">
+          <span class="freshener-cord" aria-hidden="true"></span>
+          <img class="charm charm--cedar" src="tree_scented_car_air_freshener.png" alt="" draggable="false">
+          <img class="charm charm--citrus" src="orange-scented_car_air_freshener.png" alt="" draggable="false">
+          <img class="charm charm--rain" src="drop_scented_car_air_freshener.png" alt="" draggable="false">
+        </button>
+
+        <section class="cockpit" aria-label="Приборная панель">
+          <svg class="dial-definitions" width="0" height="0" aria-hidden="true"><defs>
+            <linearGradient id="meterInk"><stop stop-color="#46e7ff"/><stop offset=".48" stop-color="#a4f6ff"/><stop offset=".52" stop-color="#ffa5ee"/><stop offset="1" stop-color="#f03ba8"/></linearGradient>
+            <mask id="meterTicks"><path d="M7 56A43 43 0 0 1 93 56" pathLength="100" fill="none" stroke="white" stroke-width="11" stroke-dasharray="1.45 .65"/></mask>
+          </defs></svg>
+          <div class="dial dial--bass">
+            <svg viewBox="0 0 100 90" aria-hidden="true"><g mask="url(#meterTicks)"><path class="dial-track" d="M7 56A43 43 0 0 1 93 56"/><path class="dial-level" id="bassArc" pathLength="100" d="M7 56A43 43 0 0 1 93 56"/></g></svg>
+            <span>БАСС</span><strong id="bassValue">0%</strong>
+          </div>
+          <div class="dial speedometer">
+            <svg viewBox="0 0 340 226" aria-hidden="true">
+              <path id="speedArc" class="speed-level" pathLength="100" d="M26 203A151 151 0 1 1 314 203"/>
+              <g class="speed-labels" id="speedLabels"></g>
+              <g class="speed-pointer"><path d="M170 149 167.5 76 170 44 172.5 76Z"/><circle cx="170" cy="149" r="4"/></g>
+            </svg>
+            <div class="speed-digits"><output id="tempoReadout" aria-label="Темп в ударах в минуту">85</output><span>BPM</span></div>
+            <div class="equalizer equalizer--speed" aria-hidden="true"></div>
+          </div>
+          <div class="dial dial--melody">
+            <svg viewBox="0 0 100 90" aria-hidden="true"><g mask="url(#meterTicks)"><path class="dial-track" d="M7 56A43 43 0 0 1 93 56"/><path class="dial-level" id="melodyArc" pathLength="100" d="M7 56A43 43 0 0 1 93 56"/></g></svg>
+            <span>МЕЛОДИЯ</span><strong id="melodyValue">0%</strong>
+          </div>
+
+          <div class="console-display">
+            <span id="routeSection">Выезд</span>
+            <div class="display-grid" aria-hidden="true"></div>
+            <div class="equalizer equalizer--left" aria-hidden="true"></div>
+            <div class="equalizer equalizer--right" aria-hidden="true"></div>
+            <div class="route-track" id="routeTrack" aria-hidden="true"></div>
+          </div>
+
+          <button class="photo-button pedal pedal--brake" id="brakePedal" type="button" aria-label="Тормоз"><img src="gas_pedal.png" alt=""></button>
+          <button class="photo-button pedal pedal--gas" id="gasPedal" type="button" aria-label="Газ"><img src="brake_pedal.png" alt=""></button>
+          <div class="steering-column">
+            <div class="stalk" id="stalkControl" role="slider" tabindex="0" aria-label="Поворотник. Рисунок ударных"
+                 aria-orientation="vertical" aria-valuemin="-2" aria-valuemax="2" aria-valuenow="0">
+              <img src="turn_signal.png" alt="" draggable="false">
+            </div>
+            <img class="steering-photo" src="steering_wheel.png" alt="" width="950" height="606" draggable="false">
+            <div class="steering" id="steeringControl" role="slider" tabindex="0" aria-label="Руль. Вариант мелодии"
+                 aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"></div>
+            <button class="photo-button signal-button signal-left" id="leftSignal" type="button" aria-label="Левый поворотник"><img src="left_headlight.png" alt=""></button>
+            <button class="photo-button signal-button signal-right" id="rightSignal" type="button" aria-label="Правый поворотник"><img src="right_headlight.png" alt=""></button>
+            <button class="horn-button" id="hornButton" type="button" aria-label="Посигналить"></button>
+          </div>
+
+          <div class="shifter" id="shifterControl" role="slider" tabindex="0" aria-label="Ручник. Рисунок арпеджио"
+               aria-orientation="vertical" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1">
+            <img src="handbrake.png" alt="" draggable="false">
+          </div>
+          <button class="photo-button glass-button window-up" id="raiseWindow" type="button" aria-label="Поднять окна"><img src="window_up.png" alt=""></button>
+          <button class="photo-button glass-button window-down" id="lowerWindow" type="button" aria-label="Опустить окна"><img src="window_down.png" alt=""></button>
+          <button class="photo-button glass-button wiper-switch" id="wiperButton" type="button" aria-label="Стеклоочистители"><img src="window_water.png" alt=""></button>
+          <button class="photo-button play-button" id="playButton" type="button" aria-label="Играть"><img src="play.png" alt=""><span id="playLabel">ИГРАТЬ</span></button>
+          <button class="photo-button editor-open" id="openComposer" type="button" aria-label="Открыть лупер"><img src="looper.png" alt=""><span>ЛУПЕР</span></button>
+          <span class="play-error" id="playError" hidden>Звук не загрузился</span>
+        </section>
       </div>
+
+      <p class="sr-only" id="audioStatus" aria-live="polite">Музыка остановлена. Нажмите «Играть».</p>
+      <dialog class="looper" id="looper" aria-labelledby="looperTitle">
+        <div class="looper-shell">
+          <header class="looper-header">
+            <h1 id="looperTitle">Лупер</h1>
+            <button class="editor-button" id="closeLooper" type="button">Закрыть</button>
+          </header>
+          <div class="looper-controls">
+            <label>Дорожка <select id="loopTrack"></select></label>
+            <label>Длина <select id="loopLength"><option value="1">1 ТАКТ</option><option value="2">2 ТАКТА</option><option value="4">4 ТАКТА</option></select></label>
+            <label>Такт <select id="loopBar"></select></label>
+            <label>Уровень <input id="partLevel" type="range" min="0" max="100" value="100" aria-label="Громкость выбранной дорожки"></label>
+            <button class="editor-button" id="mutePart" type="button" aria-pressed="false">Звук вкл</button>
+            <button class="editor-button" id="loopToggle" type="button" aria-pressed="false">Включить луп</button>
+            <button class="editor-button" id="restoreOriginalTrack" type="button" disabled>Вернуть исходную партию</button>
+          </div>
+          <div class="loop-roll-wrap"><div class="loop-roll" id="loopRoll" role="group" aria-label="Сетка лупа"></div></div>
+          <div class="looper-footer">
+            <button class="editor-button" id="loopTransport" type="button">Играть</button>
+            <button class="editor-button" id="copyLoopBar" type="button">Взять рисунок такта</button>
+            <button class="editor-button" id="clearLoopBar" type="button">Очистить такт</button>
+          </div>
+          <p class="step-hint" id="loopAudioError" role="status" hidden>Не удалось воспроизвести звук</p>
+          <p class="step-hint" id="loopOriginalHint" role="status" hidden>Исходная партия. Для редактирования своей версии нажми «Включить луп».</p>
+          <p class="step-hint" id="loopEditHint">Проведи по сетке, чтобы нарисовать ноты. Начни с заполненной клетки, чтобы стирать.</p>
+        </div>
+      </dialog>
     </main>
   </body>
 </html>
